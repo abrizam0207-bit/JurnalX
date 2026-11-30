@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "JurnalX - Jurnal PKL",
+  "short_name": "JurnalX",
+  "description": "Catatan kegiatan Praktik Kerja Lapangan",
+  "lang": "id-ID",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "icons": [
+    { "src": "./jurnalx.png", "sizes": "any", "type": "image/png", "purpose": "any" }
+  ]
+}

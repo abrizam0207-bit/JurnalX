@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="./manifest.webmanifest" />
     <title>JurnalX — Jurnal Praktik Kerja Lapangan</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="icon" type="image/png" href="./jurnalx.png" />
@@ -765,12 +768,10 @@
       }
 
       .theme-toggle-btn {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        z-index: 100;
-        width: 40px;
-        height: 40px;
+        position: static;
+        flex: 0 0 36px;
+        width: 36px;
+        height: 36px;
         border-radius: 10px;
         background: var(--surface);
         border: 1px solid var(--border);
@@ -784,6 +785,12 @@
       .theme-toggle-btn:hover {
         color: var(--primary);
         border-color: var(--primary);
+      }
+      .auth-theme-toggle {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        z-index: 5;
       }
 
       /* ============================================================
@@ -987,6 +994,22 @@
         align-items: center;
         gap: 8px;
       }
+
+      .header-clock {
+        display: flex;
+        align-items: baseline;
+        gap: 5px;
+        padding: 7px 10px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: var(--surface);
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+      }
+      .header-clock-time { font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+      .header-clock-zone { color: var(--muted); font-size: 10px; font-weight: 700; }
+      .header-left { min-width: 0; }
+      .header-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
       .page-body {
         padding: 28px;
@@ -1705,6 +1728,12 @@
       }
 
       @media (max-width: 480px) {
+        .header-actions { gap: 5px; }
+        .header-clock { gap: 3px; padding: 5px 6px; }
+        .header-clock-time { font-size: 11px; }
+        .header-clock-zone { font-size: 9px; }
+        .theme-toggle-btn { flex-basis: 32px; width: 32px; height: 32px; }
+        #header-avatar { flex: 0 0 32px; width: 32px; height: 32px; }
         .stats-grid {
           grid-template-columns: 1fr 1fr;
         }
@@ -1727,6 +1756,62 @@
         z-index: 45;
         animation: fadeIn 200ms ease;
       }
+
+      /* Small visual refinements for a calmer, more personal workspace */
+      .main-header {
+        border-bottom-color: color-mix(in srgb, var(--border) 75%, var(--primary) 25%);
+        box-shadow: 0 3px 14px rgba(15, 23, 42, 0.025);
+      }
+      .section-title {
+        letter-spacing: -0.035em;
+      }
+      .section-sub {
+        max-width: 620px;
+      }
+      .stat-card {
+        position: relative;
+        overflow: hidden;
+      }
+      .stat-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 3px;
+        height: 0;
+        background: var(--primary);
+        border-radius: 0 0 3px 3px;
+        transition: height var(--transition);
+      }
+      .stat-card:hover::after {
+        height: 34px;
+      }
+      .panel,
+      .stat-card {
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.025);
+      }
+      .data-table tbody tr {
+        transition: background-color 140ms ease;
+      }
+      .form-input:focus,
+      .form-select:focus,
+      .form-textarea:focus {
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 13%, transparent);
+      }
+      .btn:focus-visible,
+      .nav-item:focus-visible,
+      .icon-btn:focus-visible {
+        outline: 3px solid color-mix(in srgb, var(--primary) 45%, transparent);
+        outline-offset: 2px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1739,32 +1824,13 @@
     <!-- ========== Toast Container ========== -->
     <div id="toast-container"></div>
 
-    <!-- ========== Theme Toggle ========== -->
-    <button
-      class="theme-toggle-btn"
-      id="theme-toggle"
-      title="Ganti tema"
-      aria-label="Ganti tema"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-      </svg>
-    </button>
-
     <!-- ==========================================================
        AUTH PAGE
        ========================================================== -->
     <div id="auth-page">
+      <button class="theme-toggle-btn auth-theme-toggle" id="auth-theme-toggle" title="Ganti tema" aria-label="Ganti tema">
+        <i data-lucide="moon"></i>
+      </button>
       <!-- LEFT: Branding -->
       <div class="auth-left">
         <div class="auth-brand">
@@ -2133,6 +2199,13 @@
             <div class="header-title" id="header-title">Dashboard</div>
           </div>
           <div class="header-actions">
+            <div class="header-clock" aria-label="Waktu Indonesia Barat">
+              <span class="header-clock-time" id="wib-clock">--:--:--</span>
+              <span class="header-clock-zone">WIB</span>
+            </div>
+            <button class="theme-toggle-btn" id="theme-toggle" title="Ganti tema" aria-label="Ganti tema">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+            </button>
             <div class="user-avatar" id="header-avatar" style="cursor: default">
               S
             </div>
@@ -2243,6 +2316,9 @@
               </button>
               <button class="btn btn-secondary btn-sm" id="export-excel-btn">
                 <i data-lucide="download"></i> Export Excel
+              </button>
+              <button class="btn btn-secondary btn-sm" id="export-pdf-btn">
+                <i data-lucide="file-text"></i> Cetak / PDF
               </button>
             </div>
 
@@ -2377,6 +2453,14 @@
                       <div class="upload-zone-sub">
                         Drag &amp; Drop atau pilih file
                       </div>
+                      <button
+                        type="button"
+                        class="btn btn-secondary btn-sm"
+                        id="upload-camera"
+                        style="margin-top: 12px"
+                      >
+                        <i data-lucide="camera"></i> Ambil Foto
+                      </button>
                       <div
                         class="upload-zone-sub"
                         style="margin-top: 4px; font-size: 12px; opacity: 0.8"
@@ -2388,6 +2472,13 @@
                       type="file"
                       id="upload-input"
                       accept="image/jpeg,image/png,image/webp"
+                      class="hidden"
+                    />
+                    <input
+                      type="file"
+                      id="camera-input"
+                      accept="image/*"
+                      capture="environment"
                       class="hidden"
                     />
 
@@ -2416,6 +2507,13 @@
                           </div>
                         </div>
                         <div class="flex gap-2">
+                          <button
+                            type="button"
+                            class="btn btn-secondary btn-sm"
+                            id="upload-retake"
+                          >
+                            <i data-lucide="camera"></i> Ambil Ulang
+                          </button>
                           <button
                             type="button"
                             class="btn btn-secondary btn-sm"
@@ -2739,7 +2837,7 @@
        SCRIPT
        ========================================================== -->
     <script type="module">
-      
+
       /* ============================================================
        IMPORT FIREBASE MODULES
        ============================================================ */
@@ -2937,7 +3035,23 @@
 
       applyTheme(localStorage.getItem("jurnalx-theme") || "light");
       themeToggle?.addEventListener("click", toggleTheme);
+      $("#auth-theme-toggle")?.addEventListener("click", toggleTheme);
       $("#settings-toggle-theme")?.addEventListener("click", toggleTheme);
+
+      function updateWibClock() {
+        const clock = $("#wib-clock");
+        if (!clock) return;
+        const compact = window.matchMedia("(max-width: 400px)").matches;
+        clock.textContent = new Intl.DateTimeFormat("id-ID", {
+          timeZone: "Asia/Jakarta",
+          hour: "2-digit",
+          minute: "2-digit",
+          ...(compact ? {} : { second: "2-digit" }),
+          hourCycle: "h23",
+        }).format(new Date());
+      }
+      updateWibClock();
+      setInterval(updateWibClock, 1000);
 
       /* ============================================================
        TOAST SYSTEM
@@ -3148,6 +3262,37 @@ function exportJournalsToExcel() {
   const dateStr = new Date().toISOString().slice(0, 10);
   XLSX.writeFile(wb, `JurnalX_${safeName}_${dateStr}.xlsx`);
   showToast(`Berhasil export ${rows.length} jurnal ke Excel.`, 'success');
+}
+
+function exportJournalsToPdf() {
+  const search = ($('#journal-search')?.value || '').toLowerCase().trim();
+  const statusFilter = $('#journal-filter-status')?.value || '';
+  const journals = allJournals.filter((j) => {
+    const matchesSearch = !search || [j.judul, j.lokasi, j.kegiatan]
+      .some((value) => (value || '').toLowerCase().includes(search));
+    return matchesSearch && (!statusFilter || (j.status || 'draft') === statusFilter);
+  });
+  if (!journals.length) {
+    showToast('Tidak ada jurnal untuk dicetak.', 'warning');
+    return;
+  }
+  const rows = journals.map((j) => `<article><h2>${escapeHtml(j.judul || 'Jurnal')}</h2>
+    <p><b>Tanggal:</b> ${escapeHtml(j.tanggal || formatDate(j.createdAt))} &nbsp; <b>Lokasi:</b> ${escapeHtml(j.lokasi || '—')}</p>
+    <p><b>Kegiatan</b><br>${escapeHtml(j.kegiatan || '—')}</p>
+    <p><b>Hasil</b><br>${escapeHtml(j.hasil || '—')}</p>
+    <p><b>Kendala</b><br>${escapeHtml(j.kendala || '—')}</p>
+    <p><b>Solusi</b><br>${escapeHtml(j.solusi || '—')}</p></article>`).join('');
+  const printWindow = window.open('', '_blank');
+  if (!printWindow) {
+    showToast('Izinkan pop-up untuk membuat PDF.', 'warning');
+    return;
+  }
+  printWindow.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Laporan Jurnal PKL</title>
+    <style>body{font:14px Arial,sans-serif;color:#172033;margin:32px}h1{color:#1d4ed8}article{page-break-inside:avoid;border-bottom:1px solid #ddd;padding:12px 0}h2{font-size:18px}p{line-height:1.5;white-space:pre-wrap}@media print{body{margin:15mm}}</style></head>
+    <body><h1>Laporan Jurnal PKL</h1><p>${escapeHtml(currentProfile?.nama || '')} · ${journals.length} jurnal</p>${rows}</body></html>`);
+  printWindow.document.close();
+  printWindow.focus();
+  setTimeout(() => printWindow.print(), 300);
 }
 
       /* ============================================================
@@ -3454,8 +3599,13 @@ function exportJournalsToExcel() {
         const role = currentRole;
         const ini = initials(name);
 
-        $("#sidebar-avatar").textContent = ini;
-        $("#header-avatar").textContent = ini;
+        [$("#sidebar-avatar"), $("#header-avatar")].forEach((avatar) => {
+          if (!avatar) return;
+          avatar.textContent = currentProfile?.photoUrl ? "" : ini;
+          avatar.style.backgroundImage = currentProfile?.photoUrl ? `url("${currentProfile.photoUrl}")` : "";
+          avatar.style.backgroundSize = "cover";
+          avatar.style.backgroundPosition = "center";
+        });
         $("#sidebar-name").textContent = name;
         $("#sidebar-role").textContent = role;
 
@@ -3480,7 +3630,10 @@ function exportJournalsToExcel() {
         if (!currentProfile) return;
         const p = currentProfile;
         const ini = initials(p.nama);
-        $("#profile-avatar").textContent = ini;
+        $("#profile-avatar").textContent = p.photoUrl ? "" : ini;
+        $("#profile-avatar").style.backgroundImage = p.photoUrl ? `url("${p.photoUrl}")` : "";
+        $("#profile-avatar").style.backgroundSize = "cover";
+        $("#profile-avatar").style.backgroundPosition = "center";
         $("#profile-name").textContent = p.nama || "—";
         $("#profile-email").textContent = p.email || "—";
         $("#pd-nama").textContent = p.nama || "—";
@@ -3562,6 +3715,7 @@ function exportJournalsToExcel() {
         }
       }
       $('#export-excel-btn')?.addEventListener('click', exportJournalsToExcel);
+      $('#export-pdf-btn')?.addEventListener('click', exportJournalsToPdf);
       // Nav click handlers
       document.addEventListener("click", (e) => {
         const navItem = e.target.closest(".nav-item[data-page]");
@@ -4032,6 +4186,7 @@ function exportJournalsToExcel() {
        ============================================================ */
       const uploadZone = $("#upload-zone");
       const uploadInput = $("#upload-input");
+      const cameraInput = $("#camera-input");
       const uploadPreview = $("#upload-preview");
       const uploadPreviewImg = $("#upload-preview-img");
       const uploadFileName = $("#upload-file-name");
@@ -4066,6 +4221,14 @@ function exportJournalsToExcel() {
 
       // Open file picker
       uploadZone?.addEventListener("click", () => uploadInput.click());
+      $("#upload-camera")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        cameraInput.click();
+      });
+      $("#upload-retake")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        cameraInput.click();
+      });
       $("#upload-change")?.addEventListener("click", (e) => {
         e.stopPropagation();
         uploadInput.click();
@@ -4095,6 +4258,10 @@ function exportJournalsToExcel() {
         const file = e.target.files?.[0];
         if (file) handleFileSelected(file);
       });
+      cameraInput?.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (file) handleFileSelected(file);
+      });
 
       const ALLOWED_TYPES = [
         "image/jpeg",
@@ -4104,7 +4271,7 @@ function exportJournalsToExcel() {
       ];
       const MAX_SIZE = 4 * 1024 * 1024; // 4 MB
 
-      function handleFileSelected(file) {
+      async function handleFileSelected(file) {
         if (!ALLOWED_TYPES.includes(file.type)) {
           showToast(
             "Format file tidak didukung. Gunakan JPG, JPEG, PNG, atau WEBP.",
@@ -4112,22 +4279,59 @@ function exportJournalsToExcel() {
           );
           return;
         }
+        let processedFile = file;
         if (file.size > MAX_SIZE) {
-          showToast("Ukuran foto terlalu besar. Maksimal 4 MB.", "warning");
-          return;
+          try {
+            processedFile = await compressImage(file);
+          } catch (error) {
+            showToast("Foto gagal dikompres. Coba pilih foto lain.", "warning");
+            return;
+          }
+          if (processedFile.size > MAX_SIZE) {
+            showToast("Foto masih lebih dari 4 MB setelah dikompres. Coba foto lain.", "warning");
+            return;
+          }
+          showToast("Foto otomatis dikompres agar lebih cepat diunggah.", "success");
         }
-        selectedFile = file;
+        selectedFile = processedFile;
 
         const reader = new FileReader();
         reader.onload = (ev) => {
           uploadPreviewImg.src = ev.target.result;
-          uploadFileName.textContent = file.name;
-          uploadFileSize.textContent = formatBytes(file.size);
+          uploadFileName.textContent = processedFile.name;
+          uploadFileSize.textContent = formatBytes(processedFile.size);
           show(uploadPreview);
           hide(uploadZone);
           refreshIcons();
         };
-        reader.readAsDataURL(file);
+        reader.readAsDataURL(processedFile);
+        uploadInput.value = "";
+        cameraInput.value = "";
+      }
+
+      async function compressImage(file) {
+        const bitmap = await createImageBitmap(file);
+        const maxDimension = 1920;
+        const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(bitmap.width * scale);
+        canvas.height = Math.round(bitmap.height * scale);
+        const context = canvas.getContext("2d");
+        if (!context) throw new Error("Canvas tidak tersedia");
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        bitmap.close?.();
+
+        const toBlob = (quality) => new Promise((resolve, reject) => {
+          canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("Kompresi gagal")), "image/jpeg", quality);
+        });
+        let blob = await toBlob(0.82);
+        for (let quality = 0.72; blob.size > MAX_SIZE && quality >= 0.5; quality -= 0.1) {
+          blob = await toBlob(quality);
+        }
+        return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", {
+          type: "image/jpeg",
+          lastModified: Date.now(),
+        });
       }
 
       $("#upload-remove")?.addEventListener("click", (e) => {
@@ -4894,6 +5098,14 @@ function exportJournalsToExcel() {
         </div>
         <div class="modal-body">
           <div class="form-group">
+            <label class="form-label" for="ep-photo">Foto Profil</label>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div id="ep-photo-preview" class="user-avatar" style="background-image:${currentProfile.photoUrl ? `url('${escapeHtml(currentProfile.photoUrl)}')` : "none"};background-size:cover;background-position:center">${currentProfile.photoUrl ? "" : initials(currentProfile.nama)}</div>
+              <input type="file" class="form-input" id="ep-photo" accept="image/jpeg,image/png,image/webp" />
+            </div>
+            <small style="color:var(--muted)">JPG, PNG, atau WEBP. Maksimal 4 MB.</small>
+          </div>
+          <div class="form-group">
             <label class="form-label" for="ep-nama">Nama Lengkap</label>
             <input type="text" class="form-input" id="ep-nama" value="${escapeHtml(currentProfile.nama || "")}" />
           </div>
@@ -4919,6 +5131,23 @@ function exportJournalsToExcel() {
         </div>
       `);
 
+        let profilePhotoFile = null;
+        $("#ep-photo").addEventListener("change", (event) => {
+          const file = event.target.files?.[0];
+          if (!file) return;
+          if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 4 * 1024 * 1024) {
+            showToast("Pilih foto JPG, PNG, atau WEBP maksimal 4 MB.", "warning");
+            event.target.value = "";
+            return;
+          }
+          profilePhotoFile = file;
+          const preview = $("#ep-photo-preview");
+          preview.textContent = "";
+          preview.style.backgroundImage = `url("${URL.createObjectURL(file)}")`;
+          preview.style.backgroundSize = "cover";
+          preview.style.backgroundPosition = "center";
+        });
+
         $("#ep-save").addEventListener("click", async () => {
           const nama = $("#ep-nama").value.trim();
           const kelas = $("#ep-kelas").value.trim();
@@ -4935,11 +5164,17 @@ function exportJournalsToExcel() {
           btn.innerHTML = '<span class="spinner sm"></span>';
 
           try {
+            let photoUrl = currentProfile.photoUrl || null;
+            if (profilePhotoFile) {
+              const uploadedPhoto = await uploadToCloudinary(profilePhotoFile);
+              photoUrl = uploadedPhoto.secure_url;
+            }
             await updateDoc(doc(db, "users", currentUser.uid), {
               nama,
               kelas,
               jurusan,
               tempatPkl,
+              photoUrl,
               updatedAt: serverTimestamp(),
             });
             currentProfile = {
@@ -4948,6 +5183,7 @@ function exportJournalsToExcel() {
               kelas,
               jurusan,
               tempatPkl,
+              photoUrl,
             };
             setupSidebar();
             fillProfile();
@@ -5037,6 +5273,14 @@ function exportJournalsToExcel() {
       window.addEventListener("load", refreshIcons);
       setTimeout(refreshIcons, 500);
       setTimeout(refreshIcons, 1500);
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+            console.warn("Service worker gagal dipasang:", error);
+          });
+        });
+      }
     </script>
   </body>
 </html>

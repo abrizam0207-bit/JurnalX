@@ -1812,6 +1812,380 @@
           transition-duration: 0.01ms !important;
         }
       }
+
+      /* JurnalX dashboard: cool blue, spacious and card based */
+      :root {
+        --bg: #eef4fc;
+        --surface: #ffffff;
+        --border: #e3ebf6;
+        --radius: 18px;
+        --radius-lg: 24px;
+      }
+      [data-theme="dark"] {
+        --bg: #0b1220;
+        --surface: #121c2d;
+        --border: #25334a;
+      }
+      #app-page { background: var(--bg); }
+      .sidebar {
+        background: color-mix(in srgb, var(--surface) 94%, #dceaff);
+        border-right-color: var(--border);
+      }
+      .sidebar-logo,
+      .btn-primary {
+        background: linear-gradient(135deg, #1747b8 0%, #2878f0 60%, #58a5ff 100%);
+      }
+      .nav-item.active {
+        background: linear-gradient(110deg, #1747b8, #2878f0);
+        box-shadow: 0 8px 18px rgba(37, 99, 235, 0.2);
+      }
+      .main-header {
+        background: color-mix(in srgb, var(--surface) 90%, transparent);
+        border-bottom: 0;
+        box-shadow: none;
+      }
+      .page-body { max-width: 1440px; }
+      .dashboard-hero {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 5px 20px;
+        overflow: hidden;
+        margin-bottom: 24px;
+        padding: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 26px;
+        color: #fff;
+        background:
+          radial-gradient(ellipse at 88% 8%, rgba(106, 190, 255, 0.55), transparent 34%),
+          radial-gradient(ellipse at 3% 100%, rgba(40, 105, 231, 0.75), transparent 42%),
+          linear-gradient(118deg, #102c70 0%, #174cbb 48%, #287cf1 100%);
+        box-shadow: 0 18px 42px rgba(24, 77, 174, 0.2);
+      }
+      .dashboard-hero::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        right: -75px;
+        top: -125px;
+        width: 320px;
+        height: 320px;
+        border: 1px solid rgba(255,255,255,.13);
+        border-radius: 50%;
+        box-shadow: 0 0 0 34px rgba(255,255,255,.035), 0 0 0 72px rgba(255,255,255,.025);
+      }
+      .dashboard-hero .section-title {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        font-size: clamp(24px, 3vw, 34px);
+        letter-spacing: -0.045em;
+      }
+      .dashboard-hero .section-sub {
+        position: relative;
+        z-index: 1;
+        color: rgba(239, 246, 255, 0.78);
+      }
+      .dashboard-hero-cta {
+        position: relative;
+        z-index: 1;
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: center;
+        color: #153c8d;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 5px 16px rgba(6, 27, 72, .18);
+      }
+      .dashboard-hero-cta:hover {
+        color: #12377f;
+        background: #edf5ff;
+        transform: translateY(-1px);
+      }
+      .dashboard-hero .stats-grid {
+        position: relative;
+        z-index: 1;
+        grid-column: 1 / -1;
+        gap: 10px;
+        margin: 22px 0 0;
+      }
+      .dashboard-hero .stat-card {
+        min-width: 0;
+        padding: 14px 16px;
+        color: #fff;
+        background: rgba(255, 255, 255, .105);
+        border: 1px solid rgba(255, 255, 255, .19);
+        border-radius: 16px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1);
+        backdrop-filter: blur(12px);
+      }
+      .dashboard-hero .stat-card:hover {
+        border-color: rgba(255,255,255,.5);
+        background: rgba(255,255,255,.16);
+        transform: translateY(-2px);
+      }
+      .dashboard-hero .stat-card::after { display: none; }
+      .dashboard-hero .stat-icon,
+      .dashboard-hero .stat-icon.amber {
+        width: 32px;
+        height: 32px;
+        margin-bottom: 10px;
+        color: #fff;
+        background: rgba(255,255,255,.16);
+        border-radius: 10px;
+      }
+      .dashboard-hero .stat-value { font-size: 25px; }
+      .dashboard-hero .stat-label { color: rgba(239,246,255,.76); }
+      .panel {
+        border-radius: 20px;
+        box-shadow: 0 8px 26px rgba(23, 54, 103, .045);
+      }
+      .panel-header { padding: 18px 22px; }
+      .data-table th { background: #f5f8fd; }
+      [data-theme="dark"] .data-table th { background: #172338; }
+      .header-clock, .theme-toggle-btn {
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(29, 68, 130, .07);
+      }
+
+      @media (max-width: 768px) {
+        .dashboard-hero { padding: 24px 20px; border-radius: 22px; }
+        .dashboard-hero .stats-grid { gap: 8px; margin-top: 18px; }
+        .dashboard-hero .stat-card { padding: 12px; }
+        .dashboard-hero .stat-value { font-size: 22px; }
+      }
+      @media (max-width: 480px) {
+        .dashboard-hero { grid-template-columns: minmax(0, 1fr); padding: 22px 16px; }
+        .dashboard-hero .section-title { padding-right: 0; }
+        .dashboard-hero-cta { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 10px; }
+        .dashboard-hero .stats-grid { grid-column: 1; margin-top: 12px; }
+        .dashboard-hero .stat-card { padding: 10px; }
+        .dashboard-hero .stat-label { font-size: 11px; }
+      }
+
+      /* Blue-tinted workspace canvas inspired by the supplied dashboard */
+      #app-page {
+        padding: 16px;
+        background: linear-gradient(145deg, #aab5c4 0%, #c4cfdd 100%);
+      }
+      .sidebar {
+        top: 16px;
+        bottom: 16px;
+        left: 16px;
+        height: auto;
+        border: 1px solid rgba(255,255,255,.72);
+        border-radius: 24px;
+        box-shadow: 0 16px 42px rgba(30, 55, 91, .12);
+        overflow: hidden;
+      }
+      .main-content {
+        min-height: calc(100vh - 32px);
+        margin-left: 266px;
+        border: 1px solid rgba(255,255,255,.88);
+        border-radius: 30px;
+        background: #ffffff;
+        background:
+          linear-gradient(to bottom, #ffffff 0%, #ffffff 50%, rgba(255, 255, 255, 0) 100%),
+          linear-gradient(90deg, rgba(255, 255, 255, 1) 0%, rgba(102, 161, 255, 1) 100%);
+        box-shadow: 0 22px 55px rgba(29, 55, 92, .15);
+      }
+      [data-theme="dark"] #app-page {
+        background: linear-gradient(145deg, #080f1d, #17263b);
+      }
+      [data-theme="dark"] .main-content {
+        border-color: rgba(148, 177, 218, .12);
+        background:
+          radial-gradient(ellipse at 100% 0%, rgba(31, 75, 137, .3), transparent 38%),
+          linear-gradient(135deg, #111d30 0%, #101a2b 52%, #14243a 100%);
+      }
+      @media (max-width: 768px) {
+        #app-page { padding: 8px; }
+        .sidebar { top: 8px; bottom: 8px; left: 8px; }
+        .main-content {
+          min-height: calc(100vh - 16px);
+          margin-left: 0;
+          border-radius: 24px;
+        }
+      }
+
+      /* Login page restyled as a clean split welcome and sign-in screen */
+      body:has(#auth-page:not(.hidden)) {
+        background: radial-gradient(ellipse at 78% 12%, #327fe8 0%, transparent 38%),
+          linear-gradient(135deg, #102754 0%, #123f91 52%, #071a3b 100%);
+      }
+      #auth-page {
+        position: relative;
+        width: min(1480px, calc(100% - 80px));
+        min-height: min(880px, calc(100vh - 80px));
+        height: auto;
+        margin: auto;
+        padding: 12px;
+        grid-template-columns: 1.02fr .98fr;
+        gap: 12px;
+        overflow: visible;
+        border: 1px solid rgba(255, 255, 255, .7);
+        border-radius: 32px;
+        background: #fff;
+        box-shadow: 0 30px 90px rgba(2, 12, 32, .32);
+      }
+      .auth-left {
+        min-width: 0;
+        min-height: 0;
+        padding: clamp(28px, 5vw, 72px);
+        border-radius: 24px;
+        background:
+          radial-gradient(ellipse at 92% 10%, rgba(120, 193, 255, .58), transparent 36%),
+          radial-gradient(ellipse at 0% 100%, rgba(20, 60, 150, .7), transparent 45%),
+          linear-gradient(145deg, #2878e8 0%, #1456c6 48%, #0d3488 100%);
+      }
+      .auth-left::before {
+        background: radial-gradient(ellipse, rgba(255,255,255,.14), transparent 68%);
+      }
+      .auth-left::after {
+        border-color: rgba(255,255,255,.1);
+        box-shadow: 0 0 0 28px rgba(255,255,255,.035), 0 0 0 58px rgba(255,255,255,.025);
+      }
+      .auth-brand { position: relative; z-index: 1; }
+      .auth-logo { border-radius: 12px; background: rgba(255,255,255,.18); }
+      .auth-hero { padding: 30px 0; }
+      .auth-headline {
+        max-width: 520px;
+        font-size: clamp(32px, 4.3vw, 50px);
+        line-height: 1.08;
+        letter-spacing: -.045em;
+      }
+      .auth-desc { max-width: 460px; color: rgba(239,246,255,.83); }
+      .auth-feature-list {
+        display: grid;
+        gap: 14px;
+        margin-top: 34px;
+        position: relative;
+        z-index: 1;
+      }
+      .auth-feature {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: #fff;
+      }
+      .auth-feature-icon {
+        display: grid;
+        place-items: center;
+        width: 54px;
+        height: 54px;
+        flex: 0 0 54px;
+        color: #124394;
+        border-radius: 15px;
+        background: rgba(235, 246, 255, .92);
+      }
+      .auth-feature-icon svg { width: 22px; height: 22px; }
+      .auth-feature strong { display: block; font-size: 15px; font-weight: 700; }
+      .auth-feature p { margin-top: 3px; color: rgba(239,246,255,.76); font-size: 13px; line-height: 1.5; }
+      .auth-right {
+        min-width: 0;
+        border-radius: 24px;
+        padding: clamp(28px, 5vw, 76px);
+        background: #fff;
+      }
+      .auth-form-wrap { max-width: 460px; }
+      .auth-form-head { margin-bottom: 30px; }
+      .auth-form-title { font-size: clamp(26px, 3vw, 36px); line-height: 1.16; }
+      .auth-form-sub { color: #68758a; }
+      .auth-tabs { background: #f0f5fc; border-color: #e7edf6; border-radius: 12px; }
+      .auth-tab { border-radius: 9px; }
+      .auth-tab.active { color: #1556bf; }
+      #auth-page .form-input {
+        min-height: 48px;
+        border-radius: 12px;
+        border-color: #e8edf4;
+        background: #f5f7fa;
+      }
+      #auth-page .form-input:focus {
+        border-color: #4989ee;
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(37,99,235,.1);
+      }
+      #auth-page .form-label { color: #17243a; }
+      #auth-page .btn-primary {
+        min-height: 50px;
+        border-radius: 14px;
+        background: linear-gradient(100deg, #174bb3, #287cf1);
+      }
+      #auth-page .btn-primary:hover { background: linear-gradient(100deg, #123e99, #1e68d5); }
+      .auth-theme-toggle {
+        top: 26px;
+        right: 26px;
+        z-index: 5;
+      }
+      @media (max-width: 900px) {
+        #auth-page {
+          width: calc(100% - 32px);
+          height: auto;
+          min-height: 0;
+          margin: 16px auto;
+          grid-template-columns: 1fr;
+          overflow: visible;
+        }
+        .auth-left { min-height: 330px; padding: 34px; }
+        .auth-hero { padding: 32px 0 8px; }
+        .auth-feature-list { gap: 12px; margin-top: 24px; }
+        .auth-right { min-height: 520px; padding: 48px clamp(24px, 9vw, 88px); }
+      }
+      @media (max-width: 520px) {
+        #auth-page { width: calc(100% - 16px); margin: 8px auto; padding: 8px; border-radius: 24px; gap: 8px; }
+        .auth-left { min-height: 0; padding: 26px 20px; border-radius: 18px; }
+        .auth-brand-sub { font-size: 11px; }
+        .auth-hero { padding: 34px 0 8px; }
+        .auth-headline { font-size: 30px; }
+        .auth-desc { font-size: 13px; }
+        .auth-feature-list { gap: 12px; margin-top: 22px; }
+        .auth-feature-icon { width: 44px; height: 44px; flex-basis: 44px; border-radius: 12px; }
+        .auth-feature strong { font-size: 13px; }
+        .auth-feature p { font-size: 11px; }
+        .auth-right { min-height: 0; padding: 34px 18px 28px; border-radius: 18px; }
+        .auth-form-head { margin-bottom: 22px; }
+        .auth-form-title { font-size: 25px; }
+        .auth-theme-toggle { top: 18px; right: 18px; }
+      }
+      [data-theme="dark"] body:has(#auth-page:not(.hidden)) {
+        background: radial-gradient(ellipse at 78% 12%, #193b69 0%, transparent 38%),
+          linear-gradient(135deg, #070e1b 0%, #0c1d35 52%, #060b15 100%);
+      }
+      [data-theme="dark"] #auth-page {
+        color: #edf4ff;
+        border-color: rgba(148, 177, 218, .18);
+        background: #101a2a;
+      }
+      [data-theme="dark"] .auth-right { background: #101a2a; }
+      [data-theme="dark"] .auth-form-title,
+      [data-theme="dark"] #auth-page .form-label { color: #edf4ff; }
+      [data-theme="dark"] .auth-form-sub { color: #aab9cf; }
+      [data-theme="dark"] .auth-tabs {
+        background: #17263b;
+        border-color: #293a53;
+      }
+      [data-theme="dark"] .auth-tab.active {
+        color: #a9ceff;
+        background: #243957;
+      }
+      [data-theme="dark"] #auth-page .form-input {
+        color: #edf4ff;
+        background: #17263b;
+        border-color: #30415b;
+      }
+      [data-theme="dark"] #auth-page .form-input:focus {
+        background: #1a2c45;
+        border-color: #6ba7ff;
+      }
+      [data-theme="dark"] #auth-page .form-input::placeholder { color: #8fa2bd; }
+      [data-theme="dark"] #auth-page .input-icon-btn { color: #aab9cf; }
+      [data-theme="dark"] .auth-theme-toggle {
+        color: #d7e7ff;
+        background: #182a43;
+        border-color: #314866;
+      }
     </style>
   </head>
   <body>
@@ -1850,40 +2224,18 @@
             PKL dalam satu platform yang sederhana dan aman.
           </p>
 
-          <div class="floating-cards">
-            <div class="float-card">
-              <div class="float-card-label">Progress PKL</div>
-              <div class="float-card-value">78%</div>
+          <div class="auth-feature-list">
+            <div class="auth-feature">
+              <span class="auth-feature-icon"><i data-lucide="notebook-pen"></i></span>
+              <div><strong>Catatan kegiatan harian</strong><p>Tulis kegiatan, hasil, dan kendala PKL dalam satu jurnal.</p></div>
             </div>
-            <div class="float-card">
-              <div class="float-card-label">Jurnal</div>
-              <div class="float-card-value">12</div>
-              <div class="float-card-sub">Terkirim</div>
+            <div class="auth-feature">
+              <span class="auth-feature-icon"><i data-lucide="camera"></i></span>
+              <div><strong>Dokumentasi lebih mudah</strong><p>Tambahkan foto kegiatan langsung dari ponsel.</p></div>
             </div>
-            <div class="float-card">
-              <div class="float-card-label">Jurnal Hari Ini</div>
-              <div
-                class="float-card-sub"
-                style="margin-top: 2px; font-size: 12px"
-              >
-                Membuat dokumentasi kegiatan
-              </div>
-              <div class="float-card-check">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="3"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                Tersimpan
-              </div>
+            <div class="auth-feature">
+              <span class="auth-feature-icon"><i data-lucide="message-square-text"></i></span>
+              <div><strong>Terhubung dengan pembimbing</strong><p>Pantau status jurnal dan tindak lanjuti catatan revisi.</p></div>
             </div>
           </div>
         </div>
@@ -2215,16 +2567,18 @@
         <div class="page-body">
           <!-- ============ STUDENT DASHBOARD ============ -->
           <section class="page-section active" id="page-student-dashboard">
-            <div class="section-head">
+            <div class="section-head dashboard-hero">
               <h1 class="section-title" id="welcome-title">
                 Selamat datang, Siswa
               </h1>
               <p class="section-sub">
-                Pantau dan kelola jurnal PKL kamu di sini.
+                Pantau kegiatan PKL dan catat progresmu dalam satu tempat.
               </p>
-            </div>
+              <button class="btn dashboard-hero-cta" data-page-nav="student-add">
+                <i data-lucide="plus"></i> Tulis Jurnal
+              </button>
 
-            <div class="stats-grid" id="student-stats">
+              <div class="stats-grid" id="student-stats">
               <div class="stat-card">
                 <div class="stat-icon"><i data-lucide="book-open"></i></div>
                 <div class="stat-value" id="stat-total-journals">0</div>
@@ -2250,6 +2604,7 @@
                   —
                 </div>
                 <div class="stat-label">Jurnal Terakhir</div>
+              </div>
               </div>
             </div>
 
@@ -2410,32 +2765,35 @@
                     <label class="form-label" for="j-hasil"
                       >Hasil Kegiatan</label
                     >
-                    <textarea
-                      class="form-textarea"
-                      id="j-hasil"
-                      rows="3"
-                      placeholder="Apa hasil dari kegiatan tersebut?"
-                    ></textarea>
+                    <select class="form-select" id="j-hasil">
+                      <option value="">Pilih hasil kegiatan</option>
+                      <option value="Tugas selesai sesuai target">Tugas selesai sesuai target</option>
+                      <option value="Target tercapai sebagian">Target tercapai sebagian</option>
+                      <option value="Mendapat pengetahuan atau keterampilan baru">Mendapat pengetahuan atau keterampilan baru</option>
+                      <option value="Menghasilkan dokumen atau produk kerja">Menghasilkan dokumen atau produk kerja</option>
+                    </select>
                   </div>
 
                   <div class="form-row">
                     <div class="form-group">
                       <label class="form-label" for="j-kendala">Kendala</label>
-                      <textarea
-                        class="form-textarea"
-                        id="j-kendala"
-                        rows="3"
-                        placeholder="Kendala yang dihadapi…"
-                      ></textarea>
+                      <select class="form-select" id="j-kendala">
+                        <option value="">Pilih kendala (opsional)</option>
+                        <option value="Tidak ada kendala">Tidak ada kendala</option>
+                        <option value="Waktu pengerjaan terbatas">Waktu pengerjaan terbatas</option>
+                        <option value="Kendala teknis atau peralatan">Kendala teknis atau peralatan</option>
+                        <option value="Instruksi atau materi kurang dipahami">Instruksi atau materi kurang dipahami</option>
+                      </select>
                     </div>
                     <div class="form-group">
                       <label class="form-label" for="j-solusi">Solusi</label>
-                      <textarea
-                        class="form-textarea"
-                        id="j-solusi"
-                        rows="3"
-                        placeholder="Solusi yang dilakukan…"
-                      ></textarea>
+                      <select class="form-select" id="j-solusi">
+                        <option value="">Pilih solusi (opsional)</option>
+                        <option value="Tidak perlu solusi khusus">Tidak perlu solusi khusus</option>
+                        <option value="Bertanya kepada pembimbing atau rekan">Bertanya kepada pembimbing atau rekan</option>
+                        <option value="Mencari referensi dan belajar mandiri">Mencari referensi dan belajar mandiri</option>
+                        <option value="Mengatur ulang langkah dan waktu kerja">Mengatur ulang langkah dan waktu kerja</option>
+                      </select>
                     </div>
                   </div>
 
@@ -2863,7 +3221,6 @@
         getDocs,
         query,
         where,
-        orderBy,
         serverTimestamp,
         onSnapshot,
       } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
@@ -3018,13 +3375,13 @@
         localStorage.setItem("jurnalx-theme", theme);
         const label = $("#settings-theme-label");
         if (label) label.textContent = theme === "dark" ? "Dark" : "Light";
-        // Update icon
-        if (themeToggle) {
-          themeToggle.innerHTML =
-            theme === "dark"
-              ? '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
-              : '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
-        }
+        const themeIcon =
+          theme === "dark"
+            ? '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+            : '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+        if (themeToggle) themeToggle.innerHTML = themeIcon;
+        const authThemeToggle = $("#auth-theme-toggle");
+        if (authThemeToggle) authThemeToggle.innerHTML = themeIcon;
       }
 
       function toggleTheme() {
@@ -3806,10 +4163,15 @@ function exportJournalsToPdf() {
         const q = query(
           collection(db, "journals"),
           where("userId", "==", currentUser.uid),
-          orderBy("createdAt", "desc"),
         );
         const snap = await getDocs(q);
-        const journals = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        const journals = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => {
+            const dateA = a.createdAt?.toDate?.() || new Date(a.tanggal || 0);
+            const dateB = b.createdAt?.toDate?.() || new Date(b.tanggal || 0);
+            return dateB - dateA;
+          });
 
         // Stats
         const now = new Date();
@@ -4194,13 +4556,31 @@ function exportJournalsToPdf() {
       const uploadProgressWrap = $("#upload-progress-wrap");
       const uploadProgressFill = $("#upload-progress-fill");
 
+      function setJournalSelectValue(select, value) {
+        select.querySelector('[data-legacy-value="true"]')?.remove();
+        if (value && !Array.from(select.options).some((option) => option.value === value)) {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = value;
+          option.dataset.legacyValue = "true";
+          select.appendChild(option);
+        }
+        select.value = value || "";
+      }
+
       function resetJournalForm() {
         editingJournalId = null;
+        ["#j-hasil", "#j-kendala", "#j-solusi"].forEach((selector) => {
+          $(selector)?.querySelector('[data-legacy-value="true"]')?.remove();
+        });
         $("#journal-form")?.reset();
         $("#journal-id").value = "";
         $("#j-tanggal").value = todayISO();
         selectedFile = null;
         hideUploadPreview();
+        show(uploadZone);
+        if (uploadInput) uploadInput.value = "";
+        if (cameraInput) cameraInput.value = "";
         $("#journal-form-title").textContent = "Tambah Jurnal";
         $("#journal-form-sub").textContent =
           "Catat kegiatan PKL kamu hari ini.";
@@ -4471,9 +4851,9 @@ function exportJournalsToPdf() {
           $("#j-judul").value = j.judul || "";
           $("#j-kegiatan").value = j.kegiatan || "";
           $("#j-lokasi").value = j.lokasi || "";
-          $("#j-hasil").value = j.hasil || "";
-          $("#j-kendala").value = j.kendala || "";
-          $("#j-solusi").value = j.solusi || "";
+          setJournalSelectValue($("#j-hasil"), j.hasil);
+          setJournalSelectValue($("#j-kendala"), j.kendala);
+          setJournalSelectValue($("#j-solusi"), j.solusi);
 
           // Show existing photo in preview if available
           if (j.photoUrl) {

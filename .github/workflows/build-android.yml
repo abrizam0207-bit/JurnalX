@@ -11,6 +11,7 @@ on:
       - 'package-lock.json'
       - 'capacitor.config.json'
       - 'scripts/**'
+      - 'android-assets/**'
       - '.github/workflows/build-android.yml'
 
 permissions:
@@ -37,6 +38,8 @@ jobs:
         run: npm run build:web
       - name: Add Android platform
         run: npx cap add android
+      - name: Apply X app icon
+        run: node scripts/apply-android-icon.mjs
       - name: Sync Android project
         run: npx cap sync android
       - name: Build debug APK

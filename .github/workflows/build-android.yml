@@ -15,7 +15,7 @@ on:
       - '.github/workflows/build-android.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -52,3 +52,12 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+      - name: Publish APK download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "android-${GITHUB_RUN_ID}"
+          "android/app/build/outputs/apk/debug/app-debug.apk#JurnalX.apk"
+          --title "JurnalX APK ${GITHUB_RUN_NUMBER}"
+          --notes "Versi Android terbaru JurnalX untuk instalasi pribadi."
+          --latest

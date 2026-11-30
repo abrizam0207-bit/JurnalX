@@ -2213,6 +2213,46 @@
         background: #182a43;
         border-color: #314866;
       }
+      .apk-install-prompt {
+        position: fixed;
+        z-index: 1100;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: min(560px, calc(100vw - 24px));
+        padding: 13px 48px 13px 16px;
+        border: 1px solid #dce8f8;
+        border-radius: 16px;
+        color: #13233c;
+        background: #fff;
+        box-shadow: 0 16px 44px rgba(5, 24, 56, .24);
+        animation: modalIn 220ms ease-out;
+      }
+      .apk-prompt-copy { display: grid; gap: 2px; min-width: 0; }
+      .apk-prompt-copy strong { font-size: 13px; }
+      .apk-prompt-copy span { color: #68758a; font-size: 11px; line-height: 1.4; }
+      .apk-prompt-download { min-height: 40px !important; padding: 8px 13px; font-size: 12px; }
+      .apk-prompt-dismiss {
+        position: absolute;
+        top: 8px;
+        right: 9px;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        color: #738197;
+        font-size: 21px;
+      }
+      .apk-prompt-dismiss:hover { background: #eff5fd; color: #173e7f; }
+      [data-theme="dark"] .apk-install-prompt { color: #edf4ff; background: #142239; border-color: #314866; }
+      [data-theme="dark"] .apk-prompt-copy span { color: #aab9cf; }
+      [data-theme="dark"] .apk-prompt-dismiss { color: #aab9cf; }
+      @media (max-width: 520px) {
+        .apk-install-prompt { align-items: stretch; flex-direction: column; gap: 10px; padding: 14px 42px 14px 14px; border-radius: 14px; }
+        .apk-prompt-download { width: 100%; }
+      }
     </style>
   </head>
   <body>
@@ -2232,6 +2272,16 @@
       <button class="theme-toggle-btn auth-theme-toggle" id="auth-theme-toggle" title="Ganti tema" aria-label="Ganti tema">
         <i data-lucide="moon"></i>
       </button>
+      <div class="apk-install-prompt hidden" id="apk-install-prompt" role="region" aria-label="Unduh aplikasi Android">
+        <div class="apk-prompt-copy">
+          <strong>JurnalX lebih praktis di Android</strong>
+          <span>Unduh aplikasinya untuk akses dari layar utama.</span>
+        </div>
+        <a class="btn btn-primary apk-prompt-download" href="https://github.com/abrizam0207-bit/JurnalX/releases/latest/download/JurnalX.apk">
+          <i data-lucide="download"></i> Unduh APK
+        </a>
+        <button type="button" class="apk-prompt-dismiss" id="apk-prompt-dismiss" aria-label="Tutup ajakan unduh">×</button>
+      </div>
       <!-- LEFT: Branding -->
       <div class="auth-left">
         <div class="auth-brand">
@@ -5694,6 +5744,18 @@ function exportJournalsToPdf() {
         // Set default date for journal form
         const tgl = $("#j-tanggal");
         if (tgl) tgl.value = todayISO();
+
+        const apkPrompt = $("#apk-install-prompt");
+        const mobileBrowser = window.matchMedia("(max-width: 768px)").matches &&
+          !window.matchMedia("(display-mode: standalone)").matches &&
+          location.hostname !== "localhost";
+        let dismissed = false;
+        try { dismissed = sessionStorage.getItem("jurnalx-apk-prompt-dismissed") === "1"; } catch (_) {}
+        if (mobileBrowser && !dismissed) show(apkPrompt);
+        $("#apk-prompt-dismiss")?.addEventListener("click", () => {
+          hide(apkPrompt);
+          try { sessionStorage.setItem("jurnalx-apk-prompt-dismissed", "1"); } catch (_) {}
+        });
       });
 
       // Also call after lucide loads
